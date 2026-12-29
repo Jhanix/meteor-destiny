@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,71 +134,68 @@ input:focus, select:focus {
 <p class="subtitle">Your journey to love starts here.</p>
 
 <div class="tabs">
-  <button type="button" id="loginTab" class="active" onclick="showLogin()">Login</button>
-
-<button type="button" id="registerTab" onclick="showRegister()">Sign Up</button>
+<button id="loginTab" class="active" onclick="showLogin()">Login</button>
+<button id="registerTab" onclick="showRegister()">Sign Up</button>
 </div>
 
-
 <form id="loginForm">
-  <div class="form-group">
-    <label>Email Address</label>
-    <input id="loginEmail" type="email" placeholder="Enter your email" required>
-  </div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" placeholder="Enter your email" required>
+</div>
 
-  <div class="form-group">
-    <label>Password</label>
-    <input id="loginPassword" type="password" placeholder="Enter password" required>
-  </div>
+<div class="form-group">
+<label>Password</label>
+<input type="password" placeholder="Enter password" required>
+</div>
 
-  <button class="submit" type="submit">Login</button>
+<button class="submit" type="submit">Login</button>
 </form>
-
 
 <form id="registerForm" class="hidden">
 
-  <div class="form-group">
-    <label>Full Name</label>
-    <input id="fullName" type="text" placeholder="Your full name" required>
-  </div>
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" placeholder="Your full name" required>
+</div>
 
-  <div class="form-group">
-    <label>Email Address</label>
-    <input id="registerEmail" type="email" placeholder="Your email address" required>
-  </div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" placeholder="Your email address" required>
+</div>
 
-  <div class="form-group">
-    <label>Password</label>
-    <input id="registerPassword" type="password" minlength="8" placeholder="Create password" required>
-  </div>
+<div class="form-group">
+<label>Password</label>
+<input type="password" minlength="8" placeholder="Create password" required>
+</div>
 
-  <div class="form-group">
-    <label>Confirm Password</label>
-    <input id="confirmPassword" type="password" minlength="8" placeholder="Confirm password" required>
-  </div>
+<div class="form-group">
+<label>Confirm Password</label>
+<input type="password" minlength="8" placeholder="Confirm password" required>
+</div>
 
-  <div class="form-group">
-    <label>Date of Birth</label>
-    <input type="date" id="birthDate" required>
-  </div>
+<div class="form-group">
+<label>Date of Birth</label>
+<input type="date" id="birthDate" required>
+</div>
 
-  <div class="form-group">
-    <label>Gender</label>
-    <select id="gender" required>
-      <option value="">Select gender</option>
-      <option value="Man">Man</option>
-      <option value="Woman">Woman</option>
-      <option value="Non-binary">Non-binary</option>
-      <option value="Prefer not to say">Prefer not to say</option>
-    </select>
-  </div>
+<div class="form-group">
+<label>Gender</label>
+<select required>
+<option value="">Select gender</option>
+<option>Man</option>
+<option>Woman</option>
+<option>Non-binary</option>
+<option>Prefer not to say</option>
+</select>
+</div>
 
-  <div class="form-group">
-    <label>Country</label>
-    <input id="country" type="text" placeholder="Your country" required>
-  </div>
+<div class="form-group">
+<label>Country</label>
+<input type="text" placeholder="Your country" required>
+</div>
 
-  <button class="submit" type="submit">Create Account</button>
+<button class="submit" type="submit">Create Account</button>
 
 </form>
 
@@ -207,18 +205,7 @@ input:focus, select:focus {
 
 </div>
 
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://htnvvbyrxiipnyemihgt.supabase.co";
-const SUPABASE_KEY = "sb_publishable_r8UGETKYaLJvEnXzfxCGgw_JZE_TFzz";
-
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
@@ -239,130 +226,38 @@ function showRegister() {
 const birthDate = document.getElementById("birthDate");
 birthDate.max = new Date().toISOString().split("T")[0];
 
-function isAdult(dateValue) {
-  const birthday = new Date(dateValue + "T00:00:00");
-  const today = new Date();
-
-  let age = today.getFullYear() - birthday.getFullYear();
-  const month = today.getMonth() - birthday.getMonth();
-
-  if (month < 0 ||
-      (month === 0 && today.getDate() < birthday.getDate())) {
-    age--;
-  }
-
-  return age >= 18;
-}
-
-async function ensureProfile(user) {
-  const { data: existing, error: checkError } = await supabase
-    .from("profiles")
-    .select("id")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (checkError) throw checkError;
-  if (existing) return;
-
-  const metadata = user.user_metadata || {};
-
-  const { error } = await supabase
-    .from("profiles")
-    .insert({
-      id: user.id,
-      full_name: metadata.full_name || "New Member",
-      gender: metadata.gender || "",
-      country: metadata.country || ""
-    });
-
-  if (error) throw error;
-}
-
-registerForm.addEventListener("submit", async function(e) {
+registerForm.addEventListener("submit", function(e) {
   e.preventDefault();
 
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
-  const birthday = birthDate.value;
-  const gender = document.getElementById("gender").value;
-  const country = document.getElementById("country").value.trim();
-
-  if (password !== confirmPassword) {
+  const inputs = registerForm.querySelectorAll("input");
+  if (inputs[2].value !== inputs[3].value) {
     alert("Passwords do not match!");
     return;
   }
 
-  if (!isAdult(birthday)) {
+  const birthday = new Date(inputs[4].value);
+  const today = new Date();
+  let age = today.getFullYear() - birthday.getFullYear();
+  const month = today.getMonth() - birthday.getMonth();
+
+  if (month < 0 || (month === 0 && today.getDate() < birthday.getDate())) {
+    age--;
+  }
+
+  if (age < 18) {
     alert("You must be at least 18 years old.");
     return;
   }
 
-  const button = registerForm.querySelector("button[type='submit']");
-  button.disabled = true;
-  button.textContent = "Creating account...";
-
-  try {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
-          gender,
-          country
-        }
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session && data.user) {
-      await ensureProfile(data.user);
-      alert("Account created successfully! Welcome to Meteor Destiny.");
-    } else {
-      alert("Registration successful! Please check your email to confirm your account. Then log in.");
-    }
-
-    registerForm.reset();
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Create Account";
-  }
+  alert("Registration design ready! Account service will be connected next.");
 });
 
-loginForm.addEventListener("submit", async function(e) {
+loginForm.addEventListener("submit", function(e) {
   e.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  const button = loginForm.querySelector("button[type='submit']");
-  button.disabled = true;
-  button.textContent = "Logging in...";
-
-  try {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    await ensureProfile(data.user);
-
-    alert("Login successful! Welcome back to Meteor Destiny.");
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Login";
-  }
+  alert("Login service will be connected next.");
 });
 </script>
 
 </body>
 </html>
+
