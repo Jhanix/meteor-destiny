@@ -206,7 +206,18 @@ input:focus, select:focus {
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://htnvvbyrxiipnyemihgt.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_r8UGETKYaLJvEnXzfxCGgw_JZE_TFzz";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
@@ -227,35 +238,128 @@ function showRegister() {
 const birthDate = document.getElementById("birthDate");
 birthDate.max = new Date().toISOString().split("T")[0];
 
-registerForm.addEventListener("submit", function(e) {
+function isAdult(dateValue) {
+  const birthday = new Date(dateValue + "T00:00:00");
+  const today = new Date();
+
+  let age = today.getFullYear() - birthday.getFullYear();
+  const month = today.getMonth() - birthday.getMonth();
+
+  if (month < 0 ||
+      (month === 0 && today.getDate() < birthday.getDate())) {
+    age--;
+  }
+
+  return age >= 18;
+}
+
+async function ensureProfile(user) {
+  const { data: existing, error: checkError } = await supabase
+    .from("profiles")
+    .select("id")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (checkError) throw checkError;
+  if (existing) return;
+
+  const metadata = user.user_metadata || {};
+
+  const { error } = await supabase
+    .from("profiles")
+    .insert({
+      id: user.id,
+      full_name: metadata.full_name || "New Member",
+      gender: metadata.gender || "",
+      country: metadata.country || ""
+    });
+
+  if (error) throw error;
+}
+
+registerForm.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const inputs = registerForm.querySelectorAll("input");
-  if (inputs[2].value !== inputs[3].value) {
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const birthday = birthDate.value;
+  const gender = document.getElementById("gender").value;
+  const country = document.getElementById("country").value.trim();
+
+  if (password !== confirmPassword) {
     alert("Passwords do not match!");
     return;
   }
 
-  const birthday = new Date(inputs[4].value);
-  const today = new Date();
-  let age = today.getFullYear() - birthday.getFullYear();
-  const month = today.getMonth() - birthday.getMonth();
-
-  if (month < 0 || (month === 0 && today.getDate() < birthday.getDate())) {
-    age--;
-  }
-
-  if (age < 18) {
+  if (!isAdult(birthday)) {
     alert("You must be at least 18 years old.");
     return;
   }
 
-  alert("Registration design ready! Account service will be connected next.");
+  const button = registerForm.querySelector("button[type='submit']");
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          gender,
+          country
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      await ensureProfile(data.user);
+      alert("Account created successfully! Welcome to Meteor Destiny.");
+    } else {
+      alert("Registration successful! Please check your email to confirm your account. Then log in.");
+    }
+
+    registerForm.reset();
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
+  }
 });
 
-loginForm.addEventListener("submit", function(e) {
+loginForm.addEventListener("submit", async function(e) {
   e.preventDefault();
-  alert("Login service will be connected next.");
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const button = loginForm.querySelector("button[type='submit']");
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await ensureProfile(data.user);
+
+    alert("Login successful! Welcome back to Meteor Destiny.");
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login";
+  }
 });
 </script>
 
