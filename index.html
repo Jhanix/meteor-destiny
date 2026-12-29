@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100820">
+  <title>Meteor Destiny - Meet Your Destiny</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #100820;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      border-bottom: 1px solid #38204e;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #d6a5ff;
+    }
+
+    nav a {
+      color: #ddd0eb;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 110px 20px 80px;
+      background:
+        radial-gradient(ellipse at top, #54217d 0%, #241039 40%, #100820 80%);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 70px);
+      color: #e4c1ff;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #d4c2e3;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: linear-gradient(90deg, #a34bea, #e05db8);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 50px 7%;
+    }
+
+    .feature {
+      background: #211431;
+      border: 1px solid #48305c;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .feature h2 {
+      color: #d8a5ff;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .feature p {
+      color: #c5b4d2;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #927ba6;
+      border-top: 1px solid #38204e;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌠 Meteor Destiny</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Meteor Destiny</h1>
+      <p>Love has no borders. Meet Your Destiny.</p>
+      <a href="#features" class="button">Discover Connections</a>
+    </section>
+
+    <section class="features" id="features">
+      <div class="feature">
+        <h2>🌍 Global Dating</h2>
+        <p>Meet new people and discover connections from around the world.</p>
+      </div>
+
+      <div class="feature">
+        <h2>💜 Find Your Match</h2>
+        <p>Discover people who share your interests and dreams.</p>
+      </div>
+
+      <div class="feature">
+        <h2>💬 Smart Translation</h2>
+        <p>Understand messages across different languages.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Meteor Destiny. All rights reserved.
+  </footer>
+
+</body>
+</html>
